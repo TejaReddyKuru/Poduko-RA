@@ -1,0 +1,20 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class JournalEntry extends Model
+{
+    protected $fillable = [
+        'user_id',
+        'entry_date',
+        'mood',
+        'content',
+    ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+}
