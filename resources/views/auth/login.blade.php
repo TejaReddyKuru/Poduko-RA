@@ -1,4 +1,12 @@
 <x-guest-layout>
+    <div class="flex justify-end mb-6">
+        <div class="flex bg-slate-800/50 p-1 rounded-xl border border-white/5">
+            <a href="{{ route('lang.switch', 'en') }}" class="px-3 py-1 text-xs font-bold rounded-lg transition-all {{ app()->getLocale() == 'en' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white' }}">EN</a>
+            <a href="{{ route('lang.switch', 'hi') }}" class="px-3 py-1 text-xs font-bold rounded-lg transition-all {{ app()->getLocale() == 'hi' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white' }}">HI</a>
+            <a href="{{ route('lang.switch', 'te') }}" class="px-3 py-1 text-xs font-bold rounded-lg transition-all {{ app()->getLocale() == 'te' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white' }}">TE</a>
+        </div>
+    </div>
+
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 

@@ -41,7 +41,7 @@
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="bg-red-500/20 border border-red-500/30 px-4 py-2 text-red-200 font-bold rounded-xl hover:bg-red-500/40 transition-all uppercase text-xs tracking-widest">
-                        Log Out
+                        {{ __('Log Out') }}
                     </button>
                 </form>
             </div>

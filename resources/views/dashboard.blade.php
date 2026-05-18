@@ -29,18 +29,18 @@
                 <div class="relative z-10 flex flex-col lg:flex-row justify-between items-center gap-10">
                     <div class="text-center lg:text-left">
                         <h3 class="text-3xl font-bold text-white flex items-center gap-3 justify-center lg:justify-start uppercase tracking-tight">
-                            <span class="glass p-2 rounded-xl border border-white/20">🏃‍♂️</span> Fitness Activity
+                            <span class="glass p-2 rounded-xl border border-white/20">🏃‍♂️</span> {{ __('Fitness Activity') }}
                         </h3>
                         <p class="text-white/50 font-medium mt-2 uppercase tracking-widest text-xs">Synced Live from Google Fit</p>
                     </div>
 
                     <div class="flex flex-col sm:flex-row gap-8 w-full lg:w-auto">
                         <div class="glass-card px-10 py-8 rounded-2xl text-center flex-grow">
-                            <div class="text-white/40 text-xs font-bold uppercase tracking-widest mb-2">Total Steps</div>
+                            <div class="text-white/40 text-xs font-bold uppercase tracking-widest mb-2">{{ __('Total Steps') }}</div>
                             <div class="text-6xl font-black text-white text-glow">{{ number_format($todayFitness->steps ?? 0) }}</div>
                         </div>
                         <div class="glass px-10 py-8 rounded-2xl border border-white/20 text-center flex-grow shadow-[inset_0_0_20px_rgba(255,255,255,0.05)]">
-                            <div class="text-white/40 text-xs font-bold uppercase tracking-widest mb-2">Calories</div>
+                            <div class="text-white/40 text-xs font-bold uppercase tracking-widest mb-2">{{ __('Calories') }}</div>
                             <div class="text-6xl font-black text-white text-glow">{{ number_format($todayFitness->calories ?? 0) }}</div>
                         </div>
                     </div>
@@ -49,7 +49,7 @@
                         @csrf
                         <button type="submit" class="glass-card px-8 py-5 rounded-2xl font-bold hover:bg-white/10 transition-all flex items-center gap-3 uppercase tracking-widest text-sm">
                             <span class="text-xl">🔄</span>
-                            Refresh
+                            {{ __('Refresh') }}
                         </button>
                     </form>
                 </div>
@@ -99,7 +99,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
                 <!-- Main Chart -->
                 <div class="lg:col-span-2 glass-card p-8 rounded-3xl">
-                    <h4 class="text-3xl font-bold uppercase mb-10 tracking-tight italic">Sleep Trends & Quality</h4>
+                    <h4 class="text-3xl font-bold uppercase mb-10 tracking-tight italic">{{ __('Sleep Trends & Quality') }}</h4>
                     <div class="h-96 rounded-2xl overflow-hidden p-4">
                         <canvas id="sleepChart"></canvas>
                     </div>
@@ -108,7 +108,7 @@
                 <!-- Actionable Insights -->
                 <div class="glass-dark border border-white/5 p-8 rounded-3xl">
                     <h4 class="text-3xl font-bold mb-8 flex items-center gap-3 uppercase italic tracking-tight">
-                        <span class="glass p-2 rounded-xl border border-white/20">✨</span> Insights
+                        <span class="glass p-2 rounded-xl border border-white/20">✨</span> {{ __('Insights') }}
                     </h4>
                     <div class="space-y-6">
                         @forelse($insights as $insight)

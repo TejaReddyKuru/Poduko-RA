@@ -41,9 +41,14 @@ class ChatBotController extends Controller
 
         try {
             $apiKey = env('GEMINI_API_KEY');
+            
+            if (!$apiKey) {
+                return response()->json(['error' => 'Gemini API Key not configured.'], 500);
+            }
+
             $response = Http::withHeaders([
                 'Content-Type' => 'application/json',
-            ])->timeout(60)->withoutVerifying()->post('https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=' . $apiKey, [
+            ])->timeout(60)->withoutVerifying()->post('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' . $apiKey, [
                 'system_instruction' => [
                     'parts' => [['text' => $systemPrompt]]
                 ],

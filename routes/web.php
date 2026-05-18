@@ -44,6 +44,19 @@ Route::get('/login/google', [App\Http\Controllers\FitController::class, 'redirec
 Route::get('/auth/google/callback', [App\Http\Controllers\FitController::class, 'callback'])->name('google.callback');
 Route::get('/fitness-data', [App\Http\Controllers\FitController::class, 'getFitnessData'])->middleware('auth');
 
+// Language Switching
+Route::get('/lang/{locale}', function ($locale) {
+    if (in_array($locale, ['en', 'hi', 'te'])) {
+        session(['locale' => $locale]);
+    }
+    return redirect()->back();
+})->name('lang.switch');
+
 
 
 require __DIR__.'/auth.php';
+
+// Advanced Routing: Groups and Prefixing (Unit III)
+Route::middleware(['auth'])->prefix('user')->group(function () {
+    Route::resource('feedback', \App\Http\Controllers\FeedbackController::class);
+});
